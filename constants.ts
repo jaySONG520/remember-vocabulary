@@ -1,0 +1,235 @@
+import { Word, UserStats, Theme, WordProgress } from './types';
+
+export const THEMES: Theme[] = [
+  {
+    id: 'winter',
+    name: 'Winter Solace',
+    type: 'image',
+    value: 'https://images.unsplash.com/photo-1491002052546-bf38f186af56?q=80&w=1200&auto=format&fit=crop',
+    overlayClass: 'bg-gradient-to-b from-white/10 via-white/5 to-white/60',
+    learningBg: 'bg-gradient-to-br from-[#E3F2FD] via-white to-[#F5F5F5]', // Cool blue/white mix
+    textColorClass: 'text-slate-800'
+  },
+  {
+    id: 'forest',
+    name: 'Deep Forest',
+    type: 'image',
+    value: 'https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=1200&auto=format&fit=crop',
+    overlayClass: 'bg-gradient-to-b from-black/10 via-transparent to-black/30',
+    learningBg: 'bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#D1E8E2] via-[#F0F7F4] to-[#C8E6C9]', // Soft greens
+    textColorClass: 'text-white drop-shadow-md'
+  },
+  {
+    id: 'sunset',
+    name: 'Soft Sunset',
+    type: 'image',
+    value: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop',
+    overlayClass: 'bg-gradient-to-b from-orange-100/20 via-transparent to-orange-50/40',
+    learningBg: 'bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-[#FFCCBC] via-[#E3F2FD] to-[#FFE0B2]', // Orange corner, blue mid, sand bottom
+    textColorClass: 'text-slate-800'
+  },
+  {
+    id: 'mist',
+    name: 'Morning Mist',
+    type: 'image',
+    value: 'https://images.unsplash.com/photo-1485236715568-ddc5ee6ca227?q=80&w=1200&auto=format&fit=crop',
+    overlayClass: 'bg-gradient-to-b from-slate-200/20 via-slate-100/10 to-slate-200/50',
+    learningBg: 'bg-gradient-to-tr from-[#CFD8DC] via-[#ECEFF1] to-[#B0BEC5]', // Grey mist
+    textColorClass: 'text-slate-800'
+  },
+  {
+    id: 'warm',
+    name: 'Warm Paper',
+    type: 'color',
+    value: '#FDFCF8',
+    overlayClass: '',
+    learningBg: 'bg-[#FDFCF8]',
+    textColorClass: 'text-text-main'
+  }
+];
+
+export const MOCK_USER_STATS: UserStats = {
+  daysActive: 12,
+  wordsLearned: 450,
+  todayGoal: 30,
+  todayProgress: 20,
+};
+
+export const MOCK_PROGRESS: Record<string, WordProgress> = {
+    '1': { id: '1', stage: 2, nextReviewTime: Date.now() - 100000, isMastered: false, isFavorite: true }, // Review Due
+    '2': { id: '2', stage: 3, nextReviewTime: Date.now() - 200000, isMastered: false, isFavorite: false }, // Review Due
+    '3': { id: '3', stage: 1, nextReviewTime: Date.now() - 50000, isMastered: false, isFavorite: false }, // Review Due
+    '4': { id: '4', stage: 5, nextReviewTime: Date.now() + 86400000, isMastered: false, isFavorite: false }, // Not Due
+};
+
+export const MOCK_WORDS: Word[] = [
+  {
+    id: '1',
+    term: 'Serendipity',
+    phonetic: '/ˌser.ənˈdɪp.ə.ti/',
+    partOfSpeech: 'n.',
+    definition: 'The occurrence and development of events by chance in a happy or beneficial way.',
+    exampleSentence: 'It was pure serendipity that we met at the coffee shop right before the rain started.',
+    exampleTranslation: '我们在下雨前在咖啡店偶遇，纯属机缘巧合。',
+    options: ['n. 不幸的意外', 'n. 意外发现珍奇事物的本领', 'n. 刻意的安排', 'n. 悲惨的结局'],
+    correctOptionIndex: 1,
+    mastered: true,
+    starred: true,
+  },
+  {
+    id: '2',
+    term: 'Ethereal',
+    phonetic: '/iˈθɪə.ri.əl/',
+    partOfSpeech: 'adj.',
+    definition: 'Extremely delicate and light in a way that seems too perfect for this world.',
+    exampleSentence: 'The singer had an ethereal voice that captivated the audience instantly.',
+    exampleTranslation: '那位歌手有着空灵的嗓音，瞬间迷住了观众。',
+    options: ['adj. 沉重的，笨拙的', 'adj. 空灵的，超凡脱俗的', 'n. 现实主义', 'adj. 粗糙的'],
+    correctOptionIndex: 1,
+    mastered: false,
+    starred: true,
+  },
+  {
+    id: '3',
+    term: 'Petrichor',
+    phonetic: '/ˈpet.rɪ.kɔːr/',
+    partOfSpeech: 'n.',
+    definition: 'A pleasant smell that frequently accompanies the first rain after a long period of warm, dry weather.',
+    exampleSentence: 'I stepped outside to inhale the petrichor rising from the damp earth.',
+    exampleTranslation: '我走出户外，深吸了一口潮湿泥土散发出的雨后清香。',
+    options: ['n. 雨后泥土的清香', 'n. 烧焦的味道', 'n. 浓郁的花香', 'n. 海风的咸味'],
+    correctOptionIndex: 0,
+    mastered: false,
+    starred: false,
+  },
+  {
+    id: '4',
+    term: 'Limerence',
+    phonetic: '/ˈlɪm.ər.əns/',
+    partOfSpeech: 'n.',
+    definition: 'The state of being infatuated or obsessed with another person.',
+    exampleSentence: 'His feelings were not love, but mere limerence that faded with time.',
+    exampleTranslation: '他的感情不是爱，只是随着时间消逝的迷恋。',
+    options: ['n. 深沉的爱', 'n. 迷恋，这山望着那山高', 'n. 纯洁的友谊', 'n. 冷漠的态度'],
+    correctOptionIndex: 1,
+    mastered: false,
+    starred: false,
+  },
+  {
+    id: '5',
+    term: 'Solitude',
+    phonetic: '/ˈsɒl.ɪ.tjuːd/',
+    partOfSpeech: 'n.',
+    definition: 'The state or situation of being alone, especially when this is peaceful and pleasant.',
+    exampleSentence: 'He enjoyed the solitude of the quiet mountain cabin.',
+    exampleTranslation: '他享受着安静山间小屋的独处时光。',
+    options: ['n. 喧闹的集市', 'n. 宁静的独处', 'n. 社交活动', 'n. 痛苦的孤独'],
+    correctOptionIndex: 1,
+    mastered: true,
+    starred: false,
+  },
+  {
+    id: '6',
+    term: 'Aurora',
+    phonetic: '/ɔːˈrɔː.rə/',
+    partOfSpeech: 'n.',
+    definition: 'A natural electrical phenomenon characterized by the appearance of streamers of reddish or greenish light in the sky.',
+    exampleSentence: 'Travelers flock to the north to witness the stunning aurora borealis.',
+    exampleTranslation: '游客们涌向北方，只为目睹令人惊叹的极光。',
+    options: ['n. 极光', 'n. 日出', 'n. 闪电', 'n. 彩虹'],
+    correctOptionIndex: 0,
+    mastered: false,
+    starred: true,
+  },
+  {
+    id: '7',
+    term: 'Mellifluous',
+    phonetic: '/məˈlɪf.lu.əs/',
+    partOfSpeech: 'adj.',
+    definition: '(of a voice or words) sweet or musical; pleasant to hear.',
+    exampleSentence: 'She spoke with a rich, mellifluous voice.',
+    exampleTranslation: '她的声音圆润甜美，非常悦耳。',
+    options: ['adj. 刺耳的', 'adj. 甜美悦耳的', 'adj. 低沉的', 'adj. 沙哑的'],
+    correctOptionIndex: 1,
+    mastered: true,
+    starred: false,
+  },
+  {
+    id: '8',
+    term: 'Epiphany',
+    phonetic: '/ɪˈpɪf.ən.i/',
+    partOfSpeech: 'n.',
+    definition: 'A moment of sudden revelation or insight.',
+    exampleSentence: 'He had an epiphany about how to solve the complex equation.',
+    exampleTranslation: '他突然顿悟，想到了解开这个复杂方程的方法。',
+    options: ['n. 困惑', 'n. 顿悟', 'n. 遗忘', 'n. 争论'],
+    correctOptionIndex: 1,
+    mastered: false,
+    starred: false,
+  },
+  {
+    id: '9',
+    term: 'Ineffable',
+    phonetic: '/ɪnˈef.ə.bəl/',
+    partOfSpeech: 'adj.',
+    definition: 'Too great or extreme to be expressed or described in words.',
+    exampleSentence: 'The ineffable beauty of the canyon left us speechless.',
+    exampleTranslation: '峡谷那难以言喻的美丽让我们惊叹得说不出话来。',
+    options: ['adj. 难以言喻的', 'adj. 啰嗦的', 'adj. 丑陋的', 'adj. 普通的'],
+    correctOptionIndex: 0,
+    mastered: false,
+    starred: false,
+  },
+  {
+    id: '10',
+    term: 'Sonder',
+    phonetic: '/ˈsɒn.dər/',
+    partOfSpeech: 'n.',
+    definition: 'The realization that each random passerby is living a life as vivid and complex as your own.',
+    exampleSentence: 'Sitting in the airport, she was struck by a moment of sonder watching the crowds.',
+    exampleTranslation: '坐在机场里，看着熙熙攘攘的人群，她突然意识到每个人都有着自己复杂而鲜活的人生。',
+    options: ['n. 嫉妒', 'n. 意识到他人人生的复杂性', 'n. 孤独感', 'n. 愤怒'],
+    correctOptionIndex: 1,
+    mastered: false,
+    starred: false,
+  },
+  {
+    id: '11',
+    term: 'Hiraeth',
+    phonetic: '/ˈhɪraɪθ/',
+    partOfSpeech: 'n.',
+    definition: 'A homesickness for a home to which you cannot return, a home which maybe never was.',
+    exampleSentence: 'Looking at old photos gave him a deep sense of hiraeth.',
+    exampleTranslation: '看着老照片，他心中涌起一股无法归乡的愁绪。',
+    options: ['n. 快乐', 'n. 无法归乡的乡愁', 'n. 饥饿', 'n. 愤怒'],
+    correctOptionIndex: 1,
+    mastered: false,
+    starred: false,
+  },
+  {
+    id: '12',
+    term: 'Vellichor',
+    phonetic: '/ˈvɛl.ɪ.kɔːr/',
+    partOfSpeech: 'n.',
+    definition: 'The strange wistfulness of used bookstores.',
+    exampleSentence: 'The old library was filled with dust and vellichor.',
+    exampleTranslation: '那座老图书馆里充满了灰尘和旧书店特有的怀旧气息。',
+    options: ['n. 新书的味道', 'n. 旧书店的怀旧感', 'n. 咖啡香', 'n. 霉味'],
+    correctOptionIndex: 1,
+    mastered: false,
+    starred: false,
+  },
+  {
+    id: '13',
+    term: 'Halcyon',
+    phonetic: '/ˈhæl.si.ən/',
+    partOfSpeech: 'adj.',
+    definition: 'Denoting a period of time in the past that was idyllically happy and peaceful.',
+    exampleSentence: 'She recalled the halcyon days of her youth with a smile.',
+    exampleTranslation: '她微笑着回忆起年轻时那些美好的日子。',
+    options: ['adj. 暴风雨的', 'adj. 悲惨的', 'adj. 平静美好的', 'adj. 忙碌的'],
+    correctOptionIndex: 2,
+    mastered: false,
+    starred: false,
+  }
+];
